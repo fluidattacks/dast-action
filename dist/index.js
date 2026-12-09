@@ -20421,7 +20421,10 @@ function resolveAuth(group, apiToken, env) {
     });
   }
   if (!group) {
-    return unauthenticated({ level: "warning", text: "'group' is required for OIDC authentication. Running unauthenticated." });
+    return unauthenticated({
+      level: "warning",
+      text: "'group' is required for OIDC authentication. Running unauthenticated."
+    });
   }
   if (!GROUP_PATTERN.test(group)) {
     return unauthenticated({ level: "warning", text: "Invalid 'group' value. Running unauthenticated." });
